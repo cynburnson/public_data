@@ -37,11 +37,17 @@ All data in this tool is publicly available. The five primary sources are listed
 
 **Publisher:** PA Department of Human Services.
 
+**URL:** https://www.dhs.pa.gov/Services/Assistance/Pages/Regional-OCYF-Offices.aspx
+
 **Data used:** OCYF regional office structure, which assigns each of the 67 counties to one of four regions: Central (24 counties), Northeast (14), Southeast (6), Western (23).
 
 ### 3. Pennsylvania DHS, HealthChoices Behavioral Health Program
 
 **Publisher:** PA Department of Human Services.
+
+**URLs:**
+- BH-MCO by county: https://www.dhs.pa.gov/HealthChoices/HC-Services/Pages/BehavioralHealth-MCOs.aspx
+- Statewide managed care map (zones): https://www.dhs.pa.gov/Services/Assistance/Pages/Statewide-MCO-Map.aspx
 
 **Data used:** BH HealthChoices zone assignments and BH-MCO (managed care organization) assignments for each county. Five zones: Lehigh/Capital (13 counties), Northeast (22), Northwest (17), Southeast (5), Southwest (10). Six MCOs operate across these zones: Beacon Health, Carelon Health (listed as "Carelon Health of PA" in some DHS sources), Community Behavioral Health (Philadelphia only), Community Care Behavioral Health, Magellan Behavioral Health (Bucks only), and PerformCare.
 
