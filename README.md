@@ -37,7 +37,7 @@ All data in this tool is publicly available. The five primary sources are listed
 
 **Publisher:** PA Department of Human Services.
 
-**URL:** https://www.dhs.pa.gov/Services/Assistance/Pages/Regional-OCYF-Offices.aspx
+**URL:** https://www.pa.gov/agencies/dhs/contact/ocyf-regional-offices
 
 **Data used:** OCYF regional office structure, which assigns each of the 67 counties to one of four regions: Central (24 counties), Northeast (14), Southeast (6), Western (23).
 
@@ -46,10 +46,10 @@ All data in this tool is publicly available. The five primary sources are listed
 **Publisher:** PA Department of Human Services.
 
 **URLs:**
-- BH-MCO by county: https://www.dhs.pa.gov/HealthChoices/HC-Services/Pages/BehavioralHealth-MCOs.aspx
-- Statewide managed care map (zones): https://www.dhs.pa.gov/Services/Assistance/Pages/Statewide-MCO-Map.aspx
+- BH-MCO by county: https://www.pa.gov/agencies/dhs/resources/medicaid/bhc/bhc-mcos
+- Statewide managed care map (zones): https://www.pa.gov/agencies/dhs/resources/medicaid/statewide-mco-map
 
-**Data used:** BH HealthChoices zone assignments and BH-MCO (managed care organization) assignments for each county. Five zones: Lehigh/Capital (13 counties), Northeast (22), Northwest (17), Southeast (5), Southwest (10). Six MCOs operate across these zones: Beacon Health, Carelon Health (listed as "Carelon Health of PA" in some DHS sources), Community Behavioral Health (Philadelphia only), Community Care Behavioral Health, Magellan Behavioral Health (Bucks only), and PerformCare.
+**Data used:** BH HealthChoices zone assignments and BH-MCO (managed care organization) assignments for each county. Five zones: Lehigh/Capital (13 counties), Northeast (22), Northwest (17), Southeast (5), Southwest (10). Five MCOs operate across these zones: Carelon Health, Community Behavioral Health (Philadelphia only), Community Care Behavioral Health, Magellan Behavioral Health, and PerformCare.
 
 ### 4. County Commissioners Association of Pennsylvania (CCAP)
 
@@ -82,7 +82,7 @@ All data fields were programmatically cross-checked against their public sources
 | Internal consistency (fc/pop*1000 = rate) | Calculated | 0 discrepancies |
 | OCYF regions | PA DHS / OCYF | 0 mismatches |
 | BH zones | PA DHS / HealthChoices | 0 mismatches |
-| BH-MCO assignments | PA DHS / HealthChoices | 0 mismatches (name abbreviation only) |
+| BH-MCO assignments | PA DHS / HealthChoices | 0 mismatches |
 | CCAP classes | pacounties.org | 0 mismatches |
 | FIPS codes | U.S. Census Bureau | 0 mismatches |
 | Map geometry (67 counties) | us-atlas / Census Bureau | 67/67 match |
@@ -92,7 +92,6 @@ All data fields were programmatically cross-checked against their public sources
 - **Data vintage:** Foster care data is from FFY 2022 (Oct 2021 - Sep 2022). County-level counts can shift significantly year to year. This is the most recent publicly available county-level AFCARS data from KIDS COUNT as of the tool's creation.
 - **Congregate care scope:** Includes AFCARS "Group Home" and "Institution" categories only. Does not include shelters or other non-family placements.
 - **Suppressed data:** Four counties (Forest, Fulton, Potter, Union) have suppressed foster care counts. Their rate per 1,000 is also unavailable. These counties still appear in the tool for selection but show "--" for count and rate.
-- **MCO name variations:** "Carelon Health" in the tool corresponds to "Carelon Health of PA" in some DHS documents. These refer to the same organization.
 - **Static data:** The tool does not update automatically. Updated data would need to be manually incorporated into the embedded JavaScript data array.
 
 ## Technical Notes
