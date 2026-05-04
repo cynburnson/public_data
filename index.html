@@ -54,6 +54,16 @@ tr.sel{background:var(--bgi)} tr:hover{background:var(--bg2)} tr.sel:hover{backg
 #map-box{margin-bottom:10px;border:.5px solid var(--bd);border-radius:7px;overflow:hidden;position:relative;max-width:620px}
 #map-box svg{display:block}
 .tooltip{position:absolute;pointer-events:none;background:var(--bg);border:.5px solid var(--bd);border-radius:5px;padding:4px 8px;font-size:11px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:10;display:none}
+.ref{margin-top:24px;border-top:.5px solid var(--bd);padding-top:12px}
+.ref summary{font-size:12px;font-weight:600;color:var(--tx2);cursor:pointer;user-select:none;margin-bottom:8px}
+.ref summary:hover{color:var(--tx)}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+@media(max-width:700px){.ref-grid{grid-template-columns:1fr}}
+.ref-item h3{font-size:11px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.ref-item p{font-size:10px;color:var(--tx2);line-height:1.5;margin-bottom:0}
+.ref-item a{color:var(--info);text-decoration:none}
+.ref-item a:hover{text-decoration:underline}
+.ref-src{margin-top:12px;font-size:9px;color:var(--tx3);line-height:1.6}
 </style>
 </head>
 <body>
@@ -136,6 +146,7 @@ function App(){
   var _sZ=us([]),sZ=_sZ[0],sZS=_sZ[1];
   var _sT=us([]),sT=_sT[0],sTS=_sT[1];
   var _sCl=us([]),sCl=_sCl[0],sClS=_sCl[1];
+  var _sM=us([]),sM=_sM[0],sMS=_sM[1];
   var _sel=us(new Set()),sel=_sel[0],setSel=_sel[1];
   var _sc=us("rt"),sc=_sc[0],sSC=_sc[1];
   var _sd=us(-1),sd=_sd[0],sSD=_sd[1];
@@ -156,12 +167,13 @@ function App(){
     if(sZ.length)d=d.filter(function(x){return sZ.indexOf(x.z)>=0});
     if(sT.length)d=d.filter(function(x){return sT.indexOf(tier(x.cl))>=0});
     if(sCl.length)d=d.filter(function(x){return sCl.indexOf(x.cl)>=0});
+    if(sM.length)d=d.filter(function(x){return sM.indexOf(x.m)>=0});
     return d.slice().sort(function(a,b){
       if(sc==="cl")return(CLASSES.indexOf(a.cl)-CLASSES.indexOf(b.cl))*sd;
-      if(["c","r","z"].indexOf(sc)>=0)return((a[sc]||"").localeCompare(b[sc]||""))*sd;
+      if(["c","r","z","m"].indexOf(sc)>=0)return((a[sc]||"").localeCompare(b[sc]||""))*sd;
       return((a[sc]==null?-1:a[sc])-(b[sc]==null?-1:b[sc]))*sd;
     });
-  },[sR,sZ,sT,sCl,sc,sd,q]);
+  },[sR,sZ,sT,sCl,sM,sc,sd,q]);
 
   var s2=DATA.filter(function(d){return sel.has(d.c)});
   var fcT=s2.reduce(function(s,d){return s+(d.fc||0)},0);
@@ -178,10 +190,11 @@ function App(){
     e("div",{className:"mn"},
       e("input",{type:"text",placeholder:"Search county...",value:q,onChange:function(x){sQ(x.target.value)},style:{marginBottom:6}}),
       e("div",{className:"fl"},
-        e("div",{className:"fg"},e("span",{className:"fgl"},"REGION"),REGS.map(function(r){return e(Pl,{key:r,l:r,on:sR.indexOf(r)>=0,oc:function(){tog(sR,sRS,r)}})})),
-        e("div",{className:"fg"},e("span",{className:"fgl"},"ZONE"),ZONES.map(function(z){return e(Pl,{key:z,l:z,on:sZ.indexOf(z)>=0,oc:function(){tog(sZ,sZS,z)}})})),
-        e("div",{className:"fg"},e("span",{className:"fgl"},"SIZE"),PTIERS.map(function(t){return e(Pl,{key:t,l:t,on:sT.indexOf(t)>=0,oc:function(){tog(sT,sTS,t)}})})),
-        e("div",{className:"fg"},e("span",{className:"fgl"},"CLASS"),CLASSES.map(function(c){return e(Pl,{key:c,l:c,on:sCl.indexOf(c)>=0,oc:function(){tog(sCl,sClS,c)}})}))
+        e("div",{className:"fg"},e("span",{className:"fgl"},"OCYF REGION"),REGS.map(function(r){return e(Pl,{key:r,l:r,on:sR.indexOf(r)>=0,oc:function(){tog(sR,sRS,r)}})})),
+        e("div",{className:"fg"},e("span",{className:"fgl"},"BH ZONE"),ZONES.map(function(z){return e(Pl,{key:z,l:z,on:sZ.indexOf(z)>=0,oc:function(){tog(sZ,sZS,z)}})})),
+        e("div",{className:"fg"},e("span",{className:"fgl"},"BH-MCO"),MCOS.map(function(m){return e(Pl,{key:m,l:m,on:sM.indexOf(m)>=0,oc:function(){tog(sM,sMS,m)}})})),
+        e("div",{className:"fg"},e("span",{className:"fgl"},"POP. SIZE"),PTIERS.map(function(t){return e(Pl,{key:t,l:t,on:sT.indexOf(t)>=0,oc:function(){tog(sT,sTS,t)}})})),
+        e("div",{className:"fg"},e("span",{className:"fgl"},"CCAP CLASS"),CLASSES.map(function(c){return e(Pl,{key:c,l:c,on:sCl.indexOf(c)>=0,oc:function(){tog(sCl,sClS,c)}})}))
       ),
       e("div",{className:"mt"},fil.length+"/67 shown \u00b7 click rows or map to select"),
       e("div",{className:"tw"},
@@ -189,9 +202,10 @@ function App(){
           e("thead",null,e("tr",null,
             e("th",{style:{width:20}},""),
             e("th",{onClick:function(){ds("c")}},"County"+sa("c")),
-            e("th",{onClick:function(){ds("cl")}},"Class"+sa("cl")),
-            e("th",{onClick:function(){ds("r")}},"Region"+sa("r")),
-            e("th",{onClick:function(){ds("z")}},"BH zone"+sa("z")),
+            e("th",{onClick:function(){ds("cl")}},"CCAP Class"+sa("cl")),
+            e("th",{onClick:function(){ds("r")}},"OCYF Region"+sa("r")),
+            e("th",{onClick:function(){ds("z")}},"BH Zone"+sa("z")),
+            e("th",{onClick:function(){ds("m")}},"BH-MCO"+sa("m")),
             e("th",{onClick:function(){ds("fc")}},"FC #"+sa("fc")),
             e("th",{onClick:function(){ds("rt")}},"Rate/1K"+sa("rt")),
             e("th",{onClick:function(){ds("cg")}},"Cong%"+sa("cg"))
@@ -202,6 +216,7 @@ function App(){
             e("td",{style:{fontSize:10,color:"var(--tx2)"}},c.cl),
             e("td",{style:{fontSize:9,color:"var(--tx2)"}},c.r),
             e("td",{style:{fontSize:9,color:"var(--tx2)"}},c.z),
+            e("td",{style:{fontSize:9,color:"var(--tx2)"}},c.m),
             e("td",{style:{fontSize:10}},c.fc!=null?c.fc.toLocaleString():"--"),
             e("td",null,e(Bar,{v:c.rt,mx:mxR,col:"var(--bb)"})),
             e("td",null,e(Bar,{v:c.cg,mx:mxC,col:"var(--bo)",su:"%"}))
@@ -238,5 +253,64 @@ function App(){
 }
 ReactDOM.render(e(App),document.getElementById("app-root"));
 </script>
+
+<div class="ref">
+<details>
+<summary>Data sources &amp; definitions &#9662;</summary>
+<div class="ref-grid">
+
+<div class="ref-item">
+<h3>OCYF Regions</h3>
+<p>PA's Office of Children, Youth, and Families (OCYF) divides the 67 counties into four administrative regions: Central (24 counties), Northeast (14), Southeast (6), and Western (23). Each region has a field office that oversees county child welfare agencies in its area.</p>
+<p><a href="https://www.dhs.pa.gov/Services/Assistance/Pages/Regional-OCYF-Offices.aspx" target="_blank">PA DHS: Regional OCYF Offices</a></p>
+</div>
+
+<div class="ref-item">
+<h3>BH HealthChoices Zones</h3>
+<p>The five geographic service areas defined by PA DHS for the HealthChoices behavioral health program: Southeast, Southwest, Lehigh/Capital, Northeast, and Northwest. These are fixed administrative boundaries that group counties for program oversight. Two counties in the same zone may have different managed care organizations.</p>
+<p><a href="https://www.dhs.pa.gov/Services/Assistance/Pages/Statewide-MCO-Map.aspx" target="_blank">PA DHS: Statewide Managed Care Map</a></p>
+</div>
+
+<div class="ref-item">
+<h3>BH-MCOs</h3>
+<p>The six Behavioral Health Managed Care Organizations that deliver mental health and drug/alcohol services to Medicaid recipients under HealthChoices. Each county is assigned to one MCO based on residence. The MCOs are: Beacon Health, Carelon Health, Community Behavioral Health (Philadelphia only), Community Care Behavioral Health, Magellan Behavioral Health (Bucks only), and PerformCare. Two counties in the same BH zone may have different MCOs.</p>
+<p><a href="https://www.dhs.pa.gov/HealthChoices/HC-Services/Pages/BehavioralHealth-MCOs.aspx" target="_blank">PA DHS: BH-MCO by County</a></p>
+</div>
+
+<div class="ref-item">
+<h3>CCAP County Classes</h3>
+<p>Pennsylvania classifies its 67 counties into classes based on population, per state statute. Classes range from 1st (Philadelphia, the largest) through 8th (the smallest, including Cameron, Forest, Fulton, Montour, Potter, Sullivan). County class determines certain aspects of county government structure and authority. The "Pop. Size" filter groups these into Large (1st&ndash;3rd), Mid (4th&ndash;5th), and Rural (6th&ndash;8th) as a convenience.</p>
+<p><a href="https://www.pacounties.org/about/pennsylvania-county-by-class" target="_blank">CCAP: County by Class</a></p>
+</div>
+
+<div class="ref-item">
+<h3>FC # (Foster Care Count)</h3>
+<p>Total children served in foster care during the reporting period (Oct 2021&ndash;Sep 2022), by county of origin. Four counties (Forest, Fulton, Potter, Union) are suppressed due to small cell sizes and show "--". Snyder and Sullivan report zero.</p>
+</div>
+
+<div class="ref-item">
+<h3>Rate/1K (Foster Care Rate per 1,000)</h3>
+<p>Children in foster care per 1,000 child population under 18. Calculated as FC count / child population * 1,000. Higher rates indicate a larger share of the county's children are in care.</p>
+</div>
+
+<div class="ref-item">
+<h3>Cong% (Congregate Care Percentage)</h3>
+<p>Percentage of children in foster care whose most recent placement is in a group home or institution, per AFCARS placement categories. Calculated as (Group Home + Institution) / Total * 100. Does not include shelters or supervised independent living.</p>
+</div>
+
+<div class="ref-item">
+<h3>Foster Care Data Source</h3>
+<p>All foster care metrics (count, rate, child population, placement settings) come from the KIDS COUNT Data Center, published by Pennsylvania Partnerships for Children (PPC) using federal AFCARS data. Reporting period: Oct 2021&ndash;Sep 2022 (FFY 2022).</p>
+<p><a href="https://datacenter.aecf.org" target="_blank">KIDS COUNT Data Center</a></p>
+</div>
+
+</div>
+
+<div class="ref-src">
+Map geometry: U.S. Census Bureau county boundaries via <a href="https://cdn.jsdelivr.net/npm/us-atlas@3/counties-albers-10m.json" target="_blank">us-atlas</a>, filtered to PA (FIPS 42xxx). Built with the assistance of Claude (Anthropic).
+</div>
+</details>
+</div>
+
 </body>
 </html>
